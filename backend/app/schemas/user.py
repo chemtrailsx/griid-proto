@@ -84,5 +84,6 @@ class TokenResponse(BaseModel):
     refresh_token: str
     token_type: str = "bearer"
     expires_in: int = Field(
+        default=3600,
         description="Access token lifetime in seconds",
     )
