@@ -1,0 +1,40 @@
+# Prometheus configuration for ATVDS
+# Requirement 20.4: expose inference latency, GPU utilisation, and violation throughput metrics
+global:
+  scrape_interval: 15s       # scrape every 15 seconds
+  evaluation_interval: 15s   # evaluate alerting rules every 15 seconds
+  scrape_timeout: 10s
+
+# Alertmanager configuration (optional — wire up when alert routing is needed)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: ["alertmanager:9093"]
+
+# Rule files (place recording/alerting rules here when needed)
+rule_files: []
+
+scrape_configs:
+  # -----------------------------------------------------------------------
+  # ATVDS FastAPI backend — Prometheus-compatible /metrics endpoint
+  # Exposes: request latency histograms, GPU utilisation gauge,
+  #          inference latency histogram, violation throughput counter
+  # -----------------------------------------------------------------------
+  - job_name: "atvds_api"
+    scrape_interval: 15s
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - "api:8000"
+        labels:
+          service: "atvds-api"
+          environment: "production"
+
+  # -----------------------------------------------------------------------
+  # Prometheus self-monitoring
+  # -----------------------------------------------------------------------
+  - job_name: "prometheus"
+    scrape_interval: 30s
+    static_configs:
+      - targets:
+          - "localhost:9090"

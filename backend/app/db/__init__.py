@@ -1,0 +1,5 @@
+"""Database package — exposes the async engine and session factory."""
+
+from app.db.session import AsyncSessionLocal, engine, get_db
+
+__all__ = ["engine", "AsyncSessionLocal", "get_db"]
