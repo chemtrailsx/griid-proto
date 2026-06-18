@@ -15,9 +15,11 @@ import io
 import struct
 import zlib
 
+import pytest
+pytest.importorskip("cv2", reason="cv2 not installed; runs inside Docker")
+
 import cv2
 import numpy as np
-import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 

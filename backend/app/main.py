@@ -128,6 +128,7 @@ from app.api.routers.analytics import router as analytics_router
 from app.api.routers.config import router as config_router
 from app.api.routers.users import router as users_router
 from app.api.routers.websockets import router as ws_router
+from app.api.routers.ingest import router as ingest_router
 
 _PREFIX = settings.api_v1_prefix
 
@@ -137,6 +138,7 @@ app.include_router(frames_router, prefix=_PREFIX)
 app.include_router(analytics_router, prefix=_PREFIX)
 app.include_router(config_router, prefix=_PREFIX)
 app.include_router(users_router, prefix=_PREFIX)
+app.include_router(ingest_router, prefix=_PREFIX)
 app.include_router(ws_router)  # WebSocket routes — no version prefix
 
 
